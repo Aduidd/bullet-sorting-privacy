@@ -45,12 +45,16 @@
     <p>清除 Android 应用数据会移除本机存档。Windows 版的存档通常位于“文档”中，删除游戏解压目录后仍可能保留。<a href="#storage">查看存档和删除方式</a></p>
   </aside>
   <nav aria-label="页面目录">
-    <a href="#data">处理的信息</a><a href="#access">系统权限</a><a href="#components">第三方组件</a><a href="#storage">存储与删除</a><a href="#rights">个人权利</a><a href="#children">未成年人保护</a><a href="#contact">联系我们</a>
+    <a href="#data">处理的信息</a><a href="#access">系统权限</a><a href="#components">Unity 引擎</a><a href="#other-sdk">其他组件</a><a href="#storage">存储与删除</a><a href="#rights">个人权利</a><a href="#children">未成年人保护</a><a href="#contact">联系我们</a>
   </nav>
   <section id="data">
     <h2>一、我们如何处理信息</h2>
     <h3>保存游戏成绩与偏好</h3>
     <p>为显示关卡进度、保留最佳成绩并记住您的选择，游戏在本机保存关卡最佳用时、星级、新手引导状态、语言和音量设置。Android 版还会记住横屏布局偏好。Windows 版还会记住显示模式、帧率上限、垂直同步和抗锯齿设置。更新游戏时，客户端可能读取本机的旧版偏好和存档，以延续已有进度。</p>
+    <h3>首次提示与撤回同意</h3>
+    <p><strong>旧版说明</strong>　较早的客户端没有游戏内隐私提示和撤回入口。早期 Android 包声明了网络访问权限，Unity 引擎在启动时可能通过系统接口读取特定类型的传感器列表，用于识别设备能力。如果您的版本没有以下入口，可通过本页末尾的邮箱联系我们。</p>
+    <p>在带有隐私提示的 Android 版中，首次启动时只展示本地提示，您可以先阅读完整政策。只有您选择“同意”后才会启动 Unity 引擎。选择“拒绝并退出”会关闭应用，不会启动引擎。游戏在应用私有目录保存本版政策的同意标记，直到您撤回同意、清除数据或卸载游戏。您可以在游戏设置的“隐私政策”中选择“撤回同意”，确认后删除标记并退出，下次启动时会再次询问。</p>
+    <p>带有隐私提示的 Windows 版在首次进入主菜单时显示提示，在本机保存本版政策的选择。您可以选择不同意并继续离线游玩。可在游戏设置的“隐私政策”中点击“更改选择”重新选择。两个平台均不会因同意而开启广告或行为统计。</p>
     <h3>显示画面与响应操作</h3>
     <p>游戏通过系统和引擎接口读取系统语言、屏幕尺寸、显示方向、安全显示区域和图形能力，用于选择界面语言、调整布局和渲染画面。Windows 版还会读取显示器分辨率、刷新率及窗口大小，用于调整显示模式和帧率。</p>
     <p>游玩时，游戏在本机处理 Android 触摸位置、点击和滑动，以及 Windows 游戏窗口内的鼠标移动、点击、滚轮和相关按键事件，用于选择物品、移动视角、缩放及操作菜单。这些操作的逐次记录不作为游戏成绩保存。</p>
@@ -61,24 +65,31 @@
   <section id="access">
     <h2>二、不同平台的权限和本机访问</h2>
     <h3>Android 版</h3>
-    <p><strong>网络访问</strong>（<code>android.permission.INTERNET</code>）允许应用建立网络连接。安装包声明了这一权限。关卡内容、成绩计算和存档在本机完成，无需将游戏进度上传到游戏服务器。</p>
+    <p><strong>网络访问</strong>（<code>android.permission.INTERNET</code>）允许应用建立网络连接。早期 Android 安装包曾声明这项权限。带有本隐私提示的新版 Android 正式包已移除此权限，查看内置政策不需要联网。关卡内容、成绩计算和存档在本机完成。</p>
     <p><strong>应用内部广播</strong>（<code>com.Breakday.BulletSorting.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>）是用于限制其他应用向内部组件发送广播的签名级权限。它不授予读取通讯录、照片或位置的权限。</p>
     <p>当前 Android 版本未申请相机、麦克风、通讯录、定位、电话状态或共享存储读写权限。存档使用应用专属存储区域。</p>
     <h3>Windows 客户端</h3>
     <p>客户端通过 Windows 查询当前用户的“文档”文件夹及用户目录位置，以查找、迁移和保存本游戏的存档。游戏也会使用 Windows 分配给当前用户的应用数据区域来读取旧版偏好、写入引擎设置及日志。Android 权限清单不适用于 Windows。</p>
   </section>
   <section id="components">
-    <h2>三、第三方组件和信息共享</h2>
+    <h2>三、接入第三方 SDK 情况说明</h2>
+    <p>您可以在游戏内离线阅读本节。各组件的隐私政策网址供您自行查阅。打开外部网页时，浏览器会与相应网站建立网络连接。</p>
     <p>当前版本没有接入第三方账号登录、广告投放或在线支付功能。我们不出售个人信息，也不向广告商提供您的游戏成绩或操作记录。</p>
-    <h3>两个平台共用的组件</h3>
-    <p><strong>Unity 引擎与输入系统（Unity Technologies）</strong>在设备端处理上述屏幕、语言、图形能力和输入事件，以运行场景、计算物理效果和响应操作。Windows 版包含 Unity 崩溃处理程序，用于在故障时生成本机诊断资料。我们未在游戏业务中启用 Unity 广告或游戏行为统计服务。</p>
-    <p><strong>音频组件</strong>用于在本机播放音乐和音效，处理音量设置及音频输出状态。游戏不需要录音。Android 版包含 FMOD 音频支持组件（Firelight Technologies）。</p>
-    <h3>各平台的运行支持</h3>
-    <p><strong>Android</strong> 使用 Google 提供的 Android Game SDK（GameActivity、GameTextInput、Swappy）及 AndroidX 组件，在本机处理应用生命周期、输入、窗口变化、画面显示时序和系统字体支持信息。</p>
-    <p><strong>Windows</strong> 使用 Microsoft 的 Direct3D 图形组件，在本机处理显卡及显示能力信息和渲染指令，以显示游戏画面。</p>
+    <h3>3.1 Unity3D 引擎个人信息收集说明</h3>
+    <p><strong>组件与开发者</strong>　Unity 引擎及输入系统（com.unity3d.player），开发者为 Unity Technologies SF。</p>
+    <p><strong>收集的信息类型</strong>　Android 设备上特定类型的传感器列表、屏幕尺寸、显示方向、图形能力及触摸事件。Windows 客户端涉及显示分辨率、刷新率、图形能力和游戏窗口内的键鼠输入事件。</p>
+    <p><strong>收集目的与使用场景</strong>　游戏使用 Unity 运行场景、渲染图形、进行物理计算和适配输入设备。Windows 版在启动、窗口变化和操作时处理屏幕、图形能力及输入信息，发生故障时可生成本机诊断资料。</p>
+    <p><strong>收集方式、时机与频次</strong>　带有隐私提示的新版在您同意后才启动引擎。引擎在初始化或重新识别设备能力时，可能通过 Android 系统传感器接口读取特定类型的传感器列表，了解可用传感器类型，以适配设备输入。查询随初始化或设备能力检查按需发生，无固定周期。游戏玩法不使用连续传感器读数，也不将列表写入游戏存档。</p>
+    <p><strong>权限与共享</strong>　上述列表查询不需要您额外授予相机、麦克风或定位权限。画面适配和输入响应使用本机系统接口。离线 Android 正式包没有网络访问权限，不通过网络向引擎提供方发送该列表。未启用 Unity 广告或游戏行为统计服务。详见<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noreferrer">Unity 游戏玩家和应用用户隐私政策</a>。</p>
+    <h3 id="other-sdk">3.2 Android Game SDK 与 AndroidX · Google LLC</h3>
+    <p>在 Android 版游戏引擎启动、切换前后台、窗口变化、输入或画面刷新时，GameActivity、GameTextInput、Swappy 和 AndroidX 组件按需通过系统回调处理窗口尺寸、输入事件、帧时序、字体兼容和应用运行状态，用于显示游戏及响应操作。AndroidX 使用签名级内部广播权限保护组件通信。上述功能在本机运行，无需用户授予敏感权限。详见<a href="https://policies.google.com/privacy?hl=zh-CN" rel="noreferrer">Google 隐私政策</a>。</p>
+    <h3>3.3 FMOD 音频支持组件 · Firelight Technologies Pty Ltd</h3>
+    <p>Android 版初始化音频、播放音乐和音效或切换输出设备时，音频组件按需通过本机音频接口处理输出状态和音量，用于播放声音，不申请录音权限。详见<a href="https://www.fmod.com/privacy" rel="noreferrer">FMOD 隐私政策</a>。</p>
+    <h3>3.4 Direct3D 图形组件 · Microsoft Corporation</h3>
+    <p>Windows 版启动、显示配置变化及渲染画面时，组件通过本机图形接口读取显示能力、显卡信息并处理绘图指令，无需额外授权。详见<a href="https://privacy.microsoft.com/zh-cn/privacystatement" rel="noreferrer">Microsoft 隐私声明</a>。</p>
     <p>上述组件用于本机运行。我们未设置将您的关卡成绩、逐次操作或音量偏好发送给上述组件提供方的功能。如需向其他个人信息处理者提供您的个人信息，我们将依法告知接收方的名称和联系方式、处理目的和方式、信息种类，并在依法需要时取得您的单独同意。</p>
     <h3>访问本页、下载游戏和发送邮件</h3>
-    <p>本页由 GitHub Pages 托管。访问时，浏览器会向 GitHub 请求页面。即使您没有登录，GitHub 也会出于安全目的记录并存储访问者的 IP 地址。GitHub 可能在美国及其他国家或地区处理访问数据。有关处理地点、保留期限和权利行使方式，请参阅<a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 一般隐私声明</a>。本页未嵌入广告、统计脚本或第三方字体。</p>
+    <p>本政策的在线版本由 GitHub Pages 托管。阅读游戏内的离线版本不会访问 GitHub。访问时，浏览器会向 GitHub 请求页面。即使您没有登录，GitHub 也会出于安全目的记录并存储访问者的 IP 地址。GitHub 可能在美国及其他国家或地区处理访问数据。有关处理地点、保留期限和权利行使方式，请参阅<a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 一般隐私声明</a>。本页未嵌入广告、统计脚本或第三方字体。</p>
     <p>您通过应用商店下载或更新游戏时，商店会依其隐私政策处理相关信息。您使用邮箱联系我们时，邮件服务商会为收发和存储邮件处理邮箱地址、邮件正文及附件。我们使用 QQ 邮箱接收反馈。</p>
   </section>
   <section id="storage">
